@@ -20,11 +20,11 @@ jobs:
             goos: linux
             goarch: amd64
           - name: darwin_arm64
-            os: macos-latest
+            os: macos-14
             goos: darwin
             goarch: arm64
           - name: darwin_amd64
-            os: macos-latest
+            os: macos-13
             goos: darwin
             goarch: amd64
     steps:
