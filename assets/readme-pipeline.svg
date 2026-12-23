@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="pipeTitle pipeDesc">
+  <title id="pipeTitle">Architecture réelle d'Argos Panoptes</title>
+  <desc id="pipeDesc">Pipeline des packages Go internes d'Argos : parsing cibles et ports, file de jobs et ping TCP, pool de workers et dialer SOCKS5, sondes TCP connect et SYN, moteur d'identité, TUI Bubble Tea et exporteurs JSON et HTML.</desc>
+  <defs>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101A23"/>
+      <stop offset="100%" stop-color="#0A1118"/>
+    </linearGradient>
+    <radialGradient id="bgGlow" cx="48%" cy="45%" r="62%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.085"/>
+      <stop offset="100%" stop-color="#060B10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="packetGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#06B6D4" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#0E7490" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <style>
+      .sans { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      .mono { font-family: ui-monospace, 'Cascadia Code', 'DejaVu Sans Mono', monospace; }
+      .title { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 20px; font-weight: 700; fill: #F5F7FA; }
+      .sub { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; fill: #B8C2CC; }
+      .code { font-family: ui-monospace, 'Cascadia Code', 'DejaVu Sans Mono', monospace; font-size: 15px; fill: #67E8F9; }
+      .hdr { font-family: ui-monospace, 'Cascadia Code', 'DejaVu Sans Mono', monospace; font-size: 14px; font-weight: 700; letter-spacing: 1.4px; fill: #67E8F9; }
+      .legend { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; fill: #E5E7EB; }
+      .connector { fill: none; stroke: #06B6D4; stroke-width: 2; stroke-opacity: 0.78; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+
+    <!-- Serpentine routes running exclusively in the 40px corridors and inter-card gaps -->
+    <path id="route1" d="M142 226 L142 258"/>
+    <path id="route2" d="M282 342 L302 342 L302 148 L316 148"/>
+    <path id="route3" d="M440 226 L440 258"/>
+    <path id="route4" d="M580 342 L600 342 L600 148 L614 148"/>
+    <path id="route5" d="M738 226 L738 258"/>
+    <path id="route6" d="M878 342 L898 342 L898 148 L912 148"/>
+    <path id="route7" d="M1036 226 L1036 258"/>
+  </defs>
+
+  <rect width="1200" height="520" fill="#060B10"/>
+  <rect width="1200" height="520" fill="url(#gridPattern)"/>
+  <rect width="1200" height="520" fill="url(#bgGlow)"/>
+  <rect x="1.5" y="1.5" width="1197" height="517" rx="14" fill="none" stroke="#164E63" stroke-width="1.4"/>
+
+  <!-- Column headers -->
+  <g class="hdr">
+    <rect x="24" y="22" width="8" height="8" fill="#22D3EE" transform="rotate(45 28 26)"/>
+    <text x="40" y="31">01 · TARGETING</text>
+    <rect x="322" y="22" width="8" height="8" fill="#22D3EE" transform="rotate(45 326 26)"/>
+    <text x="338" y="31">02 · CONCURRENCY</text>
+    <rect x="620" y="22" width="8" height="8" fill="#22D3EE" transform="rotate(45 624 26)"/>
+    <text x="636" y="31">03 · RECON &amp; ID</text>
+    <rect x="918" y="22" width="8" height="8" fill="#22D3EE" transform="rotate(45 922 26)"/>
+    <text x="934" y="31">04 · WAR-ROOM</text>
+  </g>
+  <line x1="24" y1="45" x2="1176" y2="45" stroke="#06B6D4" stroke-opacity="0.22"/>
+
+  <!-- Light packets in corridors (under opaque cards) -->
+  <g>
+    <g><circle r="12" fill="url(#packetGlow)"/><circle r="4" fill="#22D3EE"/><circle r="1.6" fill="#F5F7FA"/><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#route1"/></animateMotion></g>
+    <g><circle r="12" fill="url(#packetGlow)"/><circle r="4" fill="#22D3EE"/><circle r="1.6" fill="#F5F7FA"/><animateMotion dur="3.4s" begin="-0.8s" repeatCount="indefinite"><mpath href="#route2"/></animateMotion></g>
+    <g><circle r="12" fill="url(#packetGlow)"/><circle r="4" fill="#22D3EE"/><circle r="1.6" fill="#F5F7FA"/><animateMotion dur="2.2s" begin="-0.6s" repeatCount="indefinite"><mpath href="#route3"/></animateMotion></g>
+    <g><circle r="12" fill="url(#packetGlow)"/><circle r="4" fill="#22D3EE"/><circle r="1.6" fill="#F5F7FA"/><animateMotion dur="3.4s" begin="-1.9s" repeatCount="indefinite"><mpath href="#route4"/></animateMotion></g>
+    <g><circle r="12" fill="url(#packetGlow)"/><circle r="4" fill="#22D3EE"/><circle r="1.6" fill="#F5F7FA"/><animateMotion dur="2.2s" begin="-1.2s" repeatCount="indefinite"><mpath href="#route5"/></animateMotion></g>
+    <g><circle r="12" fill="url(#packetGlow)"/><circle r="4" fill="#22D3EE"/><circle r="1.6" fill="#F5F7FA"/><animateMotion dur="3.4s" begin="-2.5s" repeatCount="indefinite"><mpath href="#route6"/></animateMotion></g>
+    <g><circle r="12" fill="url(#packetGlow)"/><circle r="4" fill="#22D3EE"/><circle r="1.6" fill="#F5F7FA"/><animateMotion dur="2.2s" begin="-0.4s" repeatCount="indefinite"><mpath href="#route7"/></animateMotion></g>
+  </g>
+
+  <!-- Card shells -->
+  <g fill="url(#cardGrad)" stroke="#06B6D4" stroke-opacity="0.38" stroke-width="1.4">
+    <rect x="24" y="70" width="258" height="156" rx="14"/>
+    <rect x="24" y="264" width="258" height="156" rx="14"/>
+    <rect x="322" y="70" width="258" height="156" rx="14"/>
+    <rect x="322" y="264" width="258" height="156" rx="14"/>
+    <rect x="620" y="70" width="258" height="156" rx="14"/>
+    <rect x="620" y="264" width="258" height="156" rx="14"/>
+    <rect x="918" y="70" width="258" height="156" rx="14"/>
+    <rect x="918" y="264" width="258" height="156" rx="14"/>
+  </g>
+
+  <!-- Animated border pulses & side bars -->
+  <g fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-opacity="0.2">
+    <rect x="24" y="70" width="258" height="156" rx="14"><animate attributeName="stroke-opacity" values="0.12;0.75;0.12" dur="4.8s" begin="0s" repeatCount="indefinite"/></rect>
+    <rect x="24" y="264" width="258" height="156" rx="14"><animate attributeName="stroke-opacity" values="0.12;0.75;0.12" dur="4.8s" begin="0.6s" repeatCount="indefinite"/></rect>
+    <rect x="322" y="70" width="258" height="156" rx="14"><animate attributeName="stroke-opacity" values="0.12;0.75;0.12" dur="4.8s" begin="1.2s" repeatCount="indefinite"/></rect>
+    <rect x="322" y="264" width="258" height="156" rx="14"><animate attributeName="stroke-opacity" values="0.12;0.75;0.12" dur="4.8s" begin="1.8s" repeatCount="indefinite"/></rect>
+    <rect x="620" y="70" width="258" height="156" rx="14"><animate attributeName="stroke-opacity" values="0.12;0.75;0.12" dur="4.8s" begin="2.4s" repeatCount="indefinite"/></rect>
+    <rect x="620" y="264" width="258" height="156" rx="14"><animate attributeName="stroke-opacity" values="0.12;0.75;0.12" dur="4.8s" begin="3.0s" repeatCount="indefinite"/></rect>
+    <rect x="918" y="70" width="258" height="156" rx="14"><animate attributeName="stroke-opacity" values="0.12;0.75;0.12" dur="4.8s" begin="3.6s" repeatCount="indefinite"/></rect>
+    <rect x="918" y="264" width="258" height="156" rx="14"><animate attributeName="stroke-opacity" values="0.12;0.75;0.12" dur="4.8s" begin="4.2s" repeatCount="indefinite"/></rect>
+  </g>
+  <g fill="#06B6D4">
+    <rect x="25" y="84" width="3" height="128" rx="1.5"/><rect x="25" y="278" width="3" height="128" rx="1.5"/>
+    <rect x="323" y="84" width="3" height="128" rx="1.5"/><rect x="323" y="278" width="3" height="128" rx="1.5"/>
+    <rect x="621" y="84" width="3" height="128" rx="1.5"/><rect x="621" y="278" width="3" height="128" rx="1.5"/>
+    <rect x="919" y="84" width="3" height="128" rx="1.5"/><rect x="919" y="278" width="3" height="128" rx="1.5"/>
+  </g>
+
+  <!-- Connectors & arrowheads strictly in corridors -->
+  <g class="connector">
+    <path d="M142 226 L142 258"/>
+    <path d="M282 342 L302 342 L302 148 L316 148"/>
+    <path d="M440 226 L440 258"/>
+    <path d="M580 342 L600 342 L600 148 L614 148"/>
+    <path d="M738 226 L738 258"/>
+    <path d="M878 342 L898 342 L898 148 L912 148"/>
+    <path d="M1036 226 L1036 258"/>
+  </g>
+  <g fill="#22D3EE">
+    <polygon points="137,257 147,257 142,264"/>
+    <polygon points="315,143 322,148 315,153"/>
+    <polygon points="435,257 445,257 440,264"/>
+    <polygon points="613,143 620,148 613,153"/>
+    <polygon points="733,257 743,257 738,264"/>
+    <polygon points="911,143 918,148 911,153"/>
+    <polygon points="1031,257 1041,257 1036,264"/>
+  </g>
+  <!-- Card content -->
+  <g>
+    <!-- 1A -->
+    <text x="38" y="100" class="title">Target &amp; Port Parser</text>
+    <text x="38" y="127" class="code">config.ParseTargets</text>
+    <text x="38" y="153" class="sub">IPv4 · CIDR · DNS (IPv4 only)</text>
+    <text x="38" y="176" class="sub">Skips network &amp; broadcast</text>
+    <text x="38" y="204" class="code">ParsePorts("all") → 65535</text>
+
+    <!-- 1B -->
+    <text x="38" y="294" class="title">Job Feeder &amp; Ping</text>
+    <text x="38" y="321" class="code">core.GenerateJobs</text>
+    <text x="38" y="347" class="sub">Buffered jobs chan · cap 5000</text>
+    <text x="38" y="370" class="sub">TCP sweep: 6 vital ports</text>
+    <text x="38" y="396" class="sub">400 ms timeout · skipPing</text>
+
+    <!-- 2A -->
+    <text x="336" y="100" class="title">Concurrent Workers</text>
+    <text x="336" y="127" class="code">core.Engine · Run()</text>
+    <text x="336" y="153" class="sub">Threads goroutines (Profile)</text>
+    <text x="336" y="176" class="sub">Interruptible random jitter</text>
+    <text x="336" y="204" class="code">atomic uint64 · chan 2000</text>
+
+    <!-- 2B -->
+    <text x="336" y="294" class="title">Ghost Dialer</text>
+    <text x="336" y="321" class="code">network.BuildDialer</text>
+    <text x="336" y="347" class="sub">Random node via RWMutex</text>
+    <text x="336" y="370" class="sub">KeepAlive disabled (-1)</text>
+    <text x="336" y="396" class="sub">Direct fallback if unsupported</text>
+
+    <!-- 3A -->
+    <text x="634" y="100" class="title">Probe Interface</text>
+    <text x="634" y="127" class="code">scanner.Probe.Scan()</text>
+    <text x="634" y="153" class="sub">tcp-connect · full handshake</text>
+    <text x="634" y="176" class="sub">tcp-syn · raw gopacket/pcap</text>
+    <text x="634" y="204" class="code">nil on closed → low alloc</text>
+
+    <!-- 3B -->
+    <text x="634" y="294" class="title">Identity Engine</text>
+    <text x="634" y="321" class="code">Profile.DeepScan</text>
+    <text x="634" y="347" class="sub">HTTP title + Server (4 ports)</text>
+    <text x="634" y="370" class="sub">TLS Common Name (443/8443)</text>
+    <text x="634" y="396" class="sub">ASCII banner via sync.Pool</text>
+
+    <!-- 4A -->
+    <text x="932" y="100" class="title">God Eye TUI</text>
+    <text x="932" y="127" class="code">ui.Start · Bubble Tea</text>
+    <text x="932" y="153" class="sub">AltScreen MVU · 100 ms tick</text>
+    <text x="932" y="176" class="sub">100-line log viewport ring</text>
+    <text x="932" y="204" class="code">CRT / HGH / LOW counters</text>
+
+    <!-- 4B -->
+    <text x="932" y="294" class="title">Mission Exporters</text>
+    <text x="932" y="321" class="code">report.Exporter</text>
+    <text x="932" y="347" class="sub">JSON indented · [] if empty</text>
+    <text x="932" y="370" class="sub">HTML html/template escaped</text>
+    <text x="932" y="396" class="sub">4 themes: scout…blitz</text>
+  </g>
+
+  <!-- Legend bar -->
+  <rect x="24" y="446" width="1152" height="54" rx="12" fill="#0B151E" stroke="#164E63" stroke-width="1"/>
+  <circle cx="48" cy="473" r="11" fill="url(#packetGlow)"/>
+  <circle cx="48" cy="473" r="4" fill="#22D3EE"/>
+  <text x="62" y="479" class="legend">data flow</text>
+
+  <line x1="166" y1="473" x2="196" y2="473" stroke="#06B6D4" stroke-width="2"/>
+  <polygon points="193,468 201,473 193,478" fill="#22D3EE"/>
+  <text x="208" y="479" class="legend">corridor channels</text>
+
+  <rect x="352" y="465" width="15" height="15" rx="4" fill="none" stroke="#22D3EE" stroke-width="1.5"/>
+  <text x="375" y="479" class="legend">Go internal packages</text>
+
+  <text x="1148" y="479" text-anchor="end" class="code" font-size="14">github.com/StaiLee/Argos · internal/</text>
+</svg>

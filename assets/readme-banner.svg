@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-labelledby="bannerTitle bannerDesc">
+  <title id="bannerTitle">Argos Panoptes — Concurrent Network Reconnaissance</title>
+  <desc id="bannerDesc">Bannière animée d'Argos Panoptes : œil panoptique cyan dans un réticule radar, réseau de nœuds et paquets lumineux.</desc>
+  <defs>
+    <radialGradient id="bgGlow" cx="15%" cy="50%" r="68%">
+      <stop offset="0%" stop-color="#0B2633"/>
+      <stop offset="48%" stop-color="#08131D"/>
+      <stop offset="100%" stop-color="#060B10"/>
+    </radialGradient>
+    <radialGradient id="emblemHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#0891B2" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="58%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#67E8F9"/>
+    </linearGradient>
+    <linearGradient id="ringStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="55%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+    <linearGradient id="scanLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="titleBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="65%" stop-color="#0E7490" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#0E7490" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="gridPattern" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#0E7490" stroke-opacity="0.12" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.2" fill="#22D3EE" fill-opacity="0.16"/>
+    </pattern>
+    <path id="orbitPath" d="M180 29 A136 136 0 1 1 180 301 A136 136 0 1 1 180 29 Z"/>
+    <style>
+      .sans { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      .mono { font-family: ui-monospace, 'Cascadia Code', 'DejaVu Sans Mono', monospace; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="330" fill="url(#bgGlow)"/>
+  <rect width="1200" height="330" fill="url(#gridPattern)"/>
+
+  <!-- Decorative tactical watermark on the right -->
+  <circle cx="1065" cy="165" r="215" fill="none" stroke="#0E7490" stroke-opacity="0.11" stroke-width="1.2"/>
+  <circle cx="1065" cy="165" r="172" fill="none" stroke="#0E7490" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="6 12"/>
+  <line x1="850" y1="165" x2="1200" y2="165" stroke="#0E7490" stroke-opacity="0.08"/>
+
+  <!-- Frame & corner brackets -->
+  <rect x="1.5" y="1.5" width="1197" height="327" rx="14" fill="none" stroke="#164E63" stroke-width="1.5"/>
+  <rect x="7" y="7" width="1186" height="316" rx="10" fill="none" stroke="#0E7490" stroke-opacity="0.25"/>
+  <path d="M1.5 48 L1.5 15 Q1.5 1.5 15 1.5 L48 1.5" fill="none" stroke="#22D3EE" stroke-width="2.5"/>
+  <path d="M1152 1.5 L1185 1.5 Q1198.5 1.5 1198.5 15 L1198.5 48" fill="none" stroke="#22D3EE" stroke-width="2.5"/>
+  <path d="M1.5 282 L1.5 315 Q1.5 328.5 15 328.5 L48 328.5" fill="none" stroke="#0891B2" stroke-width="2"/>
+  <path d="M1152 328.5 L1185 328.5 Q1198.5 328.5 1198.5 315 L1198.5 282" fill="none" stroke="#0891B2" stroke-width="2"/>
+
+  <!-- Panoptes emblem -->
+  <g>
+    <circle cx="180" cy="165" r="166" fill="url(#emblemHalo)">
+      <animate attributeName="opacity" values="0.45;0.95;0.45" dur="4.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="180" cy="165" r="102" fill="none" stroke="#22D3EE" stroke-width="1.4" opacity="0">
+      <animate attributeName="r" values="102;156" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.55;0" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="180" cy="165" r="102" fill="none" stroke="#67E8F9" stroke-width="1.1" opacity="0">
+      <animate attributeName="r" values="102;156" dur="4s" begin="-2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.45;0" dur="4s" begin="-2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Outer network polygon: 8 connected watchers -->
+    <polygon points="180,29 275.8,54.5 316,165 275.8,275.5 180,301 84.2,275.5 44,165 84.2,54.5"
+             fill="none" stroke="#0E7490" stroke-opacity="0.55" stroke-width="1.2"/>
+    <line x1="180" y1="29" x2="180" y2="73" stroke="#0891B2" stroke-opacity="0.4"/>
+    <line x1="316" y1="165" x2="272" y2="165" stroke="#0891B2" stroke-opacity="0.4"/>
+    <line x1="180" y1="301" x2="180" y2="257" stroke="#0891B2" stroke-opacity="0.4"/>
+    <line x1="44" y1="165" x2="88" y2="165" stroke="#0891B2" stroke-opacity="0.4"/>
+    <g fill="#22D3EE">
+      <circle cx="180" cy="29" r="3.5"/>
+      <circle cx="275.8" cy="54.5" r="3"/>
+      <circle cx="316" cy="165" r="3.5"/>
+      <circle cx="275.8" cy="275.5" r="3"/>
+      <circle cx="180" cy="301" r="3.5"/>
+      <circle cx="84.2" cy="275.5" r="3"/>
+      <circle cx="44" cy="165" r="3.5"/>
+      <circle cx="84.2" cy="54.5" r="3"/>
+    </g>
+    <g fill="#67E8F9">
+      <circle r="4" filter="url(#softGlow)"><animateMotion dur="11s" repeatCount="indefinite"><mpath href="#orbitPath"/></animateMotion></circle>
+      <circle r="3" filter="url(#softGlow)"><animateMotion dur="11s" begin="-3.6s" repeatCount="indefinite"><mpath href="#orbitPath"/></animateMotion></circle>
+      <circle r="3" filter="url(#softGlow)"><animateMotion dur="11s" begin="-7.3s" repeatCount="indefinite"><mpath href="#orbitPath"/></animateMotion></circle>
+    </g>
+
+    <!-- Rotating reticle rings -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 180 165" to="360 180 165" dur="48s" repeatCount="indefinite"/>
+      <circle cx="180" cy="165" r="121" fill="none" stroke="#06B6D4" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="26 10 4 10"/>
+      <path d="M180 38v12 M180 280v12 M53 165h12 M295 165h12" stroke="#67E8F9" stroke-width="2"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="360 180 165" to="0 180 165" dur="28s" repeatCount="indefinite"/>
+      <circle cx="180" cy="165" r="109" fill="none" stroke="#22D3EE" stroke-width="1.6" stroke-dasharray="4 10" stroke-opacity="0.8"/>
+    </g>
+
+    <!-- Radar sweep wedge -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 180 165" to="360 180 165" dur="7s" repeatCount="indefinite"/>
+      <path d="M180 165 L180 65 A100 100 0 0 1 252 94 Z" fill="url(#sweepGrad)"/>
+      <line x1="180" y1="165" x2="180" y2="65" stroke="#22D3EE" stroke-width="1.5" stroke-opacity="0.75"/>
+    </g>
+
+    <!-- Geometric panoptes eye -->
+    <path d="M104 165 Q180 101 256 165 Q180 229 104 165 Z" fill="#071119" stroke="url(#ringStroke)" stroke-width="3"/>
+    <path d="M117 165 Q180 114 243 165" fill="none" stroke="#67E8F9" stroke-width="1" stroke-opacity="0.45"/>
+    <circle cx="180" cy="165" r="31" fill="#0B2532" stroke="#22D3EE" stroke-width="2"/>
+    <circle cx="180" cy="165" r="22" fill="none" stroke="#06B6D4" stroke-width="1" stroke-dasharray="3 5">
+      <animateTransform attributeName="transform" type="rotate" from="0 180 165" to="360 180 165" dur="12s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="180" cy="165" r="12" fill="#22D3EE" filter="url(#softGlow)">
+      <animate attributeName="r" values="10;13;10" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="176" cy="161" r="3.2" fill="#F0FDFA"/>
+    <path d="M96 145v-12h12 M252 133h12v12 M96 185v12h12 M252 197h12v-12" fill="none" stroke="#67E8F9" stroke-width="2"/>
+  </g>
+
+  <!-- Vertical divider -->
+  <line x1="350" y1="56" x2="350" y2="274" stroke="#164E63" stroke-width="1"/>
+  <polygon points="350,50 355,56 350,62 345,56" fill="#22D3EE"/>
+  <polygon points="350,268 355,274 350,280 345,274" fill="#22D3EE"/>
+
+  <!-- Typography -->
+  <g class="sans">
+    <polygon points="380,72 385,77 380,82 375,77" fill="#22D3EE"/>
+    <text x="395" y="82" class="mono" font-size="14" letter-spacing="2.2" fill="#67E8F9">PANOPTES · ALL-SEEING RECON</text>
+    <circle cx="1004" cy="77" r="3.5" fill="#22D3EE">
+      <animate attributeName="opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="1016" y="82" class="mono" font-size="14" letter-spacing="1.4" fill="#9CA3AF">LIVE TUI</text>
+
+    <text x="374" y="155" font-size="58" font-weight="800" letter-spacing="3.2" fill="url(#titleGrad)">ARGOS PANOPTES</text>
+    <rect x="378" y="169" width="744" height="2" fill="url(#titleBar)"/>
+    <rect x="378" y="168" width="96" height="4" rx="2" fill="#22D3EE" filter="url(#softGlow)">
+      <animate attributeName="x" values="378;1026;378" dur="6.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+    </rect>
+
+    <text x="378" y="205" font-size="23" font-style="italic" fill="#67E8F9">The all-seeing eye of concurrent network recon.</text>
+    <text x="378" y="238" class="mono" font-size="16" fill="#B8C2CC">TCP CONNECT / SYN <tspan fill="#22D3EE">·</tspan> IDENTITY ENGINE <tspan fill="#22D3EE">·</tspan> BUBBLETEA TUI</text>
+  </g>
+
+  <!-- Geometric tags -->
+  <g class="mono" font-size="15" font-weight="700" text-anchor="middle">
+    <polygon points="386,261 492,261 500,269 500,287 492,295 386,295 378,287 378,269" fill="#0B1A24" stroke="#0891B2" stroke-width="1.3"/>
+    <text x="439" y="281" fill="#F5F7FA">GO <tspan fill="#67E8F9" font-weight="400">1.26</tspan></text>
+
+    <polygon points="522,261 642,261 650,269 650,287 642,295 522,295 514,287 514,269" fill="#0B1A24" stroke="#0891B2" stroke-width="1.3"/>
+    <text x="582" y="281" fill="#F5F7FA">BUBBLETEA</text>
+
+    <polygon points="672,261 796,261 804,269 804,287 796,295 672,295 664,287 664,269" fill="#0B1A24" stroke="#0891B2" stroke-width="1.3"/>
+    <text x="734" y="281" fill="#F5F7FA">SOCKS5 <tspan fill="#67E8F9" font-weight="400">POOL</tspan></text>
+
+    <polygon points="826,261 954,261 962,269 962,287 954,295 826,295 818,287 818,269" fill="#0B1A24" stroke="#0891B2" stroke-width="1.3"/>
+    <text x="890" y="281" fill="#F5F7FA">JSON <tspan fill="#67E8F9" font-weight="400">·</tspan> HTML</text>
+  </g>
+
+  <!-- Bottom signal rail -->
+  <line x1="378" y1="313" x2="1136" y2="313" stroke="#164E63" stroke-width="1.5"/>
+  <line x1="378" y1="313" x2="540" y2="313" stroke="url(#scanLine)" stroke-width="2.5">
+    <animate attributeName="x1" values="378;976;378" dur="5.8s" repeatCount="indefinite"/>
+    <animate attributeName="x2" values="540;1136;540" dur="5.8s" repeatCount="indefinite"/>
+  </line>
+  <g fill="#22D3EE">
+    <circle cx="378" cy="313" r="2.6"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.8s" begin="0s" repeatCount="indefinite"/></circle>
+    <circle cx="505" cy="313" r="2.6"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.8s" begin="-0.35s" repeatCount="indefinite"/></circle>
+    <circle cx="632" cy="313" r="2.6"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.8s" begin="-0.7s" repeatCount="indefinite"/></circle>
+    <circle cx="759" cy="313" r="2.6"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.8s" begin="-1.05s" repeatCount="indefinite"/></circle>
+    <circle cx="886" cy="313" r="2.6"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.8s" begin="-1.4s" repeatCount="indefinite"/></circle>
+    <circle cx="1013" cy="313" r="2.6"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.8s" begin="-1.75s" repeatCount="indefinite"/></circle>
+    <circle cx="1136" cy="313" r="2.6"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.8s" begin="-2.1s" repeatCount="indefinite"/></circle>
+  </g>
+  <circle r="4" fill="#A5F3FC" filter="url(#softGlow)">
+    <animateMotion path="M 378 313 L 1136 313" dur="4.8s" repeatCount="indefinite"/>
+  </circle>
+</svg>
