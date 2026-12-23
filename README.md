@@ -9,6 +9,7 @@
   <img src="https://img.shields.io/badge/Bubble_Tea-1.3.10-06B6D4?style=flat-square&labelColor=0D0D12" alt="Bubble Tea 1.3.10"/>
   <img src="https://img.shields.io/badge/TCP_Connect_%2F_SYN-gopacket-06B6D4?style=flat-square&labelColor=0D0D12" alt="TCP Connect and SYN"/>
   <img src="https://img.shields.io/github/actions/workflow/status/StaiLee/Argos/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI&labelColor=0D0D12" alt="CI workflow status"/>
+  <img src="https://img.shields.io/github/v/release/StaiLee/Argos?style=flat-square&logo=github&logoColor=white&label=Release&labelColor=0D0D12&color=06B6D4" alt="Latest release"/>
   <img src="https://img.shields.io/badge/License-MIT-06B6D4?style=flat-square&labelColor=0D0D12" alt="MIT License"/>
 </p>
 
@@ -25,8 +26,8 @@
 
 The code lives under `internal/` and is organised into small, composable packages (`config`, `models`, `network`, `scanner`, `identity`, `core`, `ui`, `report`) wired around Go interfaces such as `scanner.Probe` and `report.Exporter`.
 
-> [!IMPORTANT]
-> **Repository state on `main` (verified statically):** the engine, TUI, exporters and unit tests for target/port parsing are present, **but there is no `cmd/` directory or `main.go` CLI entrypoint** in the tracked tree. The `Makefile` points to `cmd/argos/main.go`, which is therefore missing today. The previous README's CLI flags are documented in a collapsed historical section below, clearly separated from the package-level commands that do exist in CI and the `Makefile`.
+> [!TIP]
+> **Quick start:** download a prebuilt archive from [Releases](https://github.com/StaiLee/Argos/releases) (Linux `amd64`, macOS Apple Silicon and Intel — SHA-256 checksums included), extract it and run `./argos -host <target>` on a network you are authorised to test. Or build from source with `make build` (`cmd/argos/main.go` is the CLI entrypoint).
 
 <a id="sec-features"></a>
 ## ✨ Key capabilities (from the source)
@@ -74,7 +75,7 @@ The code lives under `internal/` and is organised into small, composable package
 
 ### Package build, vet & tests (exact CI commands)
 
-These are the commands defined in [`.github/workflows/ci.yml`](.github/workflows/ci.yml). They operate on the Go packages and do **not** require a `cmd/` entrypoint:
+These are the commands defined in [`.github/workflows/ci.yml`](.github/workflows/ci.yml). They build all packages including `cmd/argos`, run `go vet` and execute unit tests:
 
 ```bash
 go mod download
@@ -87,34 +88,49 @@ Unit tests live in `internal/config/config_test.go` and cover IPv4 literals, CID
 
 ### Makefile targets (real targets in `Makefile`)
 
-| Command | What the Makefile runs | Current `main` status |
+| Command | What the Makefile runs | Status |
 |:---|:---|:---|
-| `make` or `make build` | `go build -ldflags="-s -w" -o argos cmd/argos/main.go` | **Blocked:** `cmd/argos/main.go` is absent from the repository |
-| `make build-all` | Cross-compiles `build/argos_linux_amd64`, `build/argos_windows_amd64.exe`, `build/argos_macos_arm64` (`-s -w`) | **Blocked:** same missing source path |
-| `make install` | Depends on `build`, then `sudo mv argos /usr/local/bin/argos` and `chmod +x` | **Blocked:** depends on `build` (and writes outside repo via `sudo`) |
+| `make` or `make build` | `go build -ldflags="-s -w" -o argos cmd/argos/main.go` | Native build on Linux/macOS (requires `libpcap` headers) |
+| `make build-all` | Cross-compiles `build/argos_linux_amd64`, `build/argos_windows_amd64.exe`, `build/argos_macos_arm64` (`-s -w`) | Cross-CGO requires target C toolchains and libpcap; prefer native builds or [Releases](https://github.com/StaiLee/Argos/releases) |
+| `make install` | Depends on `build`, then `sudo mv argos /usr/local/bin/argos` and `chmod +x` | Works after native `make build` (uses `sudo` to write `/usr/local/bin`) |
 | `make uninstall` | `sudo rm -f /usr/local/bin/argos` | Removes the installed binary only |
 | `make clean` | `rm -f argos` and `rm -rf build/` | Removes local build artifacts |
 
-<details>
-<summary><strong>Historical CLI reference (from the old README — flags not verifiable on current main)</strong></summary>
-<br/>
+### Prebuilt release binaries
 
-No `flag.` registration or CLI parser exists anywhere in the tracked `internal/` packages. The table below preserves the interface documented by the previous README for future re-wiring of a `cmd/argos/main.go`; **do not treat it as a verified runnable CLI today**.
+Prebuilt archives for Linux `amd64` and macOS (`arm64` and `amd64`) are published on [Releases](https://github.com/StaiLee/Argos/releases) as `.tar.gz` files with `README.md`, `LICENSE` and SHA-256 checksums.
 
-| Historical flag | Old README meaning |
-|:---|:---|
-| `-host <target>` | Target IP, hostname or CIDR |
-| `-mode scout\|shadow\|blitz\|titan` | Tactical preset (`scout` described as default) |
-| `-p <ports>` | Port override (`22,80`, `1-5000`, `all`) |
-| `-Pn` | Skip pre-scan host discovery |
-| `-deep` | Enable service identity fingerprinting |
-| `-random` | Shuffle port order |
-| `-proxy <file.json>` | Path to a SOCKS5 proxy list |
-| `-json <file>` / `-html <file>` | JSON or HTML report output path |
+Verify a downloaded archive before running it:
 
-In the current source, the underlying capabilities correspond to function/struct parameters rather than CLI flags: `GenerateJobs(..., randomize, skipPing)`, `Profile.DeepScan`, `ProxyManager.Load(path)` and `Exporter.Export(results, path)`.
+```bash
+sha256sum -c checksums.txt
+tar -xzf argos_v0.1.0_linux_amd64.tar.gz
+./argos -version
+```
 
-</details>
+### CLI flags (`cmd/argos`)
+
+| Flag | Default | Meaning |
+|:---|:---|:---|
+| `-host <targets>` | *(required)* | IPv4 address, CIDR, domain name or comma-separated list (deduplicated) |
+| `-mode scout\|shadow\|blitz\|titan` | `scout` | Tactical preset (`scout` balanced, `shadow` jittered 150 ms, `blitz` 2000 workers on `1-1024`, `titan` deep scan on `1-10000`) |
+| `-p <ports>` | preset ports | Port override (`22,80`, `1-5000`, `all`) via `ParsePorts` |
+| `-Pn` | `false` | Skip pre-scan host discovery |
+| `-deep` | mode-dependent | Enable HTTP/TLS/banner fingerprinting (`true` by default on `titan`) |
+| `-random` | `false` | Shuffle port order |
+| `-proxy <file.json>` | none | JSON array of `{"address","protocol"}` SOCKS5 proxies (fails fast if unreadable) |
+| `-json <file>` / `-html <file>` | none | Export collected results via `JSONExporter` / `HTMLExporter` |
+| `-syn` | `false` | Raw SYN half-open probe instead of TCP connect (root + pcap, bypasses SOCKS5) |
+| `-quiet` | `false` | Headless mode: no TUI, runs until workers finish and prints a summary |
+| `-version` | `false` | Print build version (injected from release tag) and exit |
+
+Examples against lab hosts you own:
+
+```bash
+./argos -host 192.168.1.10 -mode scout -json scan.json -html report.html
+./argos -host 192.168.1.0/24 -mode blitz -Pn -quiet -json subnet.json
+sudo ./argos -host 192.168.1.10 -mode scout -syn
+```
 
 <details>
 <summary><strong>Original project banner (preserved at <code>assets/banner.svg</code>)</strong></summary>
@@ -164,6 +180,7 @@ The repository ships `proxies_elite.json` (705 entries mixing `socks5`, `socks4`
 
 ```text
 .
+├── cmd/argos/main.go                 # CLI flags, tactical presets, engine/TUI/export wiring
 ├── .github/workflows/ci.yml          # CI: libpcap-dev, go build/vet/test ./...
 ├── assets/
 │   ├── banner.svg                    # Original banner (preserved untouched)
