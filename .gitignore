@@ -1,5 +1,5 @@
 # Binaires et exécutables
-argos
+/argos
 *.exe
 *.out
 bin/
