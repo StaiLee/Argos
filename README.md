@@ -98,7 +98,7 @@ Unit tests live in `internal/config/config_test.go` and cover IPv4 literals, CID
 
 ### Prebuilt release binaries
 
-Prebuilt archives for Linux `amd64` and macOS (`arm64` and `amd64`) are published on [Releases](https://github.com/StaiLee/Argos/releases) as `.tar.gz` files with `README.md`, `LICENSE` and SHA-256 checksums.
+Pushing a tag `v*.*.*` triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds natively with CGO enabled on `ubuntu-latest` (Linux `amd64`) and `macos-latest` (`arm64` and `amd64`), packages `.tar.gz` archives with `README.md`, `LICENSE` and SHA-256 checksums and publishes them to [Releases](https://github.com/StaiLee/Argos/releases).
 
 Verify a downloaded archive before running it:
 
@@ -182,6 +182,7 @@ The repository ships `proxies_elite.json` (705 entries mixing `socks5`, `socks4`
 .
 ├── cmd/argos/main.go                 # CLI flags, tactical presets, engine/TUI/export wiring
 ├── .github/workflows/ci.yml          # CI: libpcap-dev, go build/vet/test ./...
+├── .github/workflows/release.yml     # Tag-triggered native binary builds + GitHub Release
 ├── assets/
 │   ├── banner.svg                    # Original banner (preserved untouched)
 │   ├── readme-banner.svg             # New animated panoptes hero banner (SMIL)
