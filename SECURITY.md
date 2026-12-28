@@ -7,7 +7,7 @@ The latest version on the `main` branch receives security updates.
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability, please **do not** open a public issue.
-Instead, report it privately by emailing **ilyesstaili@gmail.com** with:
+Instead, report it privately by emailing **102300908+StaiLee@users.noreply.github.com** with:
 
 - A description of the vulnerability
 - Steps to reproduce
